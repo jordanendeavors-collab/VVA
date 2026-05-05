@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>School Play – System Hookup SOP</title>
+<style>
+  :root{
+    --red:#CC0000;
+    --red-dark:#8B0000;
+    --navy:#0A1F44;
+    --ink:#1a1a1a;
+    --soft:#f5f5f5;
+    --warn:#fff3cd;
+    --green:#dcefd8;
+    --blue:#d9e8f5;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:#fff;color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:10.5pt;line-height:1.4;}
+  .page{max-width:8.5in;margin:0 auto;padding:.4in .5in;}
+  header{border-bottom:3px solid var(--red);padding-bottom:8px;margin-bottom:14px;}
+  h1{font-size:18pt;margin:0;color:var(--navy);letter-spacing:-.3px;}
+  h1 span{color:var(--red);}
+  .sub{font-size:10pt;color:#555;margin-top:4px;}
+  h2{font-size:12pt;margin:16px 0 6px;padding:5px 10px;background:var(--navy);color:#fff;border-left:5px solid var(--red);}
+  h2 .step{background:var(--red);color:#fff;display:inline-block;padding:1px 9px;border-radius:3px;font-weight:700;font-size:10pt;margin-right:8px;}
+  h3{font-size:10.5pt;margin:8px 0 3px;color:var(--red-dark);text-transform:uppercase;letter-spacing:.5px;}
+  ul{margin:2px 0 6px 0;padding-left:18px;}
+  li{margin:1px 0;}
+  ol{margin:4px 0 8px 0;padding-left:22px;}
+  ol li{margin:3px 0;}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+  .box{border:1px solid #444;padding:7px 11px;border-radius:3px;background:#fff;}
+  table{width:100%;border-collapse:collapse;font-size:9.5pt;margin:4px 0;}
+  th{background:var(--navy);color:#fff;text-align:left;padding:5px 7px;}
+  td{border-bottom:1px solid #ccc;padding:4px 7px;vertical-align:top;}
+  .check{font-family:"Courier New",monospace;font-size:11pt;color:var(--red);font-weight:700;}
+  .warn{background:var(--warn);border-left:4px solid #c80;padding:6px 10px;margin:5px 0;font-size:9.5pt;}
+  .danger{background:#fde0e0;border-left:4px solid var(--red);padding:6px 10px;margin:5px 0;font-size:9.5pt;}
+  .verify{background:var(--green);border-left:4px solid #3a7a3a;padding:6px 10px;margin:5px 0;font-size:9.5pt;}
+  .signal{font-family:"Courier New",monospace;background:#fafafa;border:1px solid #ccc;
+    padding:10px 14px;font-size:9.5pt;line-height:1.55;white-space:pre;overflow-x:auto;}
+  .conn{font-family:"Courier New",monospace;font-weight:700;background:#eef3ff;padding:1px 5px;border-radius:2px;}
+  code{background:#eee;padding:1px 4px;border-radius:2px;font-size:9.5pt;font-family:"Courier New",monospace;}
+  .chip{display:inline-block;background:var(--navy);color:#fff;padding:1px 7px;border-radius:8px;font-size:8.5pt;font-weight:700;letter-spacing:.3px;}
+  .chip-red{background:var(--red);}
+  .chip-green{background:#3a7a3a;}
+  .footer{margin-top:14px;padding-top:6px;border-top:1px solid #aaa;font-size:8.5pt;color:#555;display:flex;justify-content:space-between;}
+  @media print{
+    .page{padding:.3in .4in;}
+    h2{break-after:avoid;}
+    .grid,.grid-3,table{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <h1>SCHOOL PLAY <span>// SYSTEM HOOKUP SOP</span></h1>
+  <div class="sub">Standard Operating Procedure for the reuse-only build (portable battery PA + Phenyx Pro PTU-7000-4B wireless + 8-ch mixer + Chauvet wash). v1.0</div>
+</header>
+
+<!-- ======================== SIGNAL FLOW DIAGRAM ======================== -->
+<h2><span class="step">REF</span>SIGNAL FLOW (the whole picture, on one chart)</h2>
+<div class="signal">
+                        ┌─────────────────────────────────────┐
+                        │         PHENYX PRO PTU-7000-4B      │
+                        │      (4-channel UHF receiver)       │
+                        │                                     │
+   Cast Headset 1 ░░░░░ │ ░░ Bodypack 1 ░░RF░░ Ch 1  → XLR ─┐ │
+   Cast Headset 2 ░░░░░ │ ░░ Bodypack 2 ░░RF░░ Ch 2  → XLR ─┤ │
+   Cast Headset 3 ░░░░░ │ ░░ Bodypack 3 ░░RF░░ Ch 3  → XLR ─┤ │
+   Cast Headset 4 ░░░░░ │ ░░ Bodypack 4 ░░RF░░ Ch 4  → XLR ─┤ │
+                        └─────────────────────────────────│──┘
+                                                          │
+                                                          ▼
+   ┌────────────────────────── 8-CH MIXER ───────────────────────────┐
+   │                                                                 │
+   │   CH 1 ◄─── XLR 25ft ◄─── Phenyx Ch 1                           │
+   │   CH 2 ◄─── XLR 25ft ◄─── Phenyx Ch 2                           │
+   │   CH 3 ◄─── XLR 25ft ◄─── Phenyx Ch 3                           │
+   │   CH 4 ◄─── XLR 25ft ◄─── Phenyx Ch 4                           │
+   │   CH 5 ◄─── XLR 25ft ◄─── Wired SM58 (backup, stage front)      │
+   │   CH 6/7 ◄─ 1/8" → 2× 1/4" ◄── Phone/Laptop (music playback)    │
+   │                                                                 │
+   │   MAIN OUT (XLR Mono) ──► Portable Battery PA (mic/line in)     │
+   │   AUX 1 SEND  (1/4" TRS) ──► Behringer combo amp (cast monitor) │
+   │                                                                 │
+   └─────────────────────────────────────────────────────────────────┘
+</div>
+
+<!-- ======================== PRE-FLIGHT ======================== -->
+<h2><span class="step">0</span>PRE-FLIGHT (Day Before — Bench Test at Home)</h2>
+<div class="grid">
+  <div class="box">
+    <h3>Wireless system out-of-box</h3>
+    <ol>
+      <li>Unbox PTU-7000-4B. Confirm: 1 receiver, 4 bodypacks, 4 headsets, 4 lavs, 4 antennas, 8 AA batteries, power adapter, 1/4" cable.</li>
+      <li>Snap both BNC antennas onto receiver. Plug receiver power. Power on.</li>
+      <li>Install 2× AA in each bodypack (ALWAYS plus end matches "+" mark — don't trust the kid).</li>
+      <li>For each bodypack: hold near rcvr IR window, press SYNC on rcvr channel → bodypack auto-pairs.</li>
+      <li>Plug each headset into corresponding bodypack (mini 3-pin XLR, screw collar tight).</li>
+      <li>Auto-scan: hold SCAN on rcvr until each channel finds clear UHF freq. Lock with SET.</li>
+    </ol>
+  </div>
+  <div class="box">
+    <h3>Bench audio test</h3>
+    <ol>
+      <li>Plug rcvr Ch 1 XLR out → headphone amp or any mixer ch.</li>
+      <li>Power bodypack 1, talk into headset. Audio? ✓</li>
+      <li>Repeat for Ch 2, 3, 4.</li>
+      <li>Test mute switch on each bodypack.</li>
+      <li>Test range: walk away 50ft talking. Should not drop.</li>
+    </ol>
+    <div class="verify"><strong>VERIFY:</strong> All 4 channels live before the show day. If any channel fails — return now, not the morning of the show.</div>
+  </div>
+</div>
+
+<!-- ======================== STEP 1 ======================== -->
+<h2><span class="step">1</span>POSITION GEAR (Load-In, T–3:00)</h2>
+<table>
+  <thead><tr><th style="width:25%;">Position</th><th>Place</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Portable battery PA</strong></td><td>Stage center-front, on stand or sturdy table, top of speaker at standing-audience head height (~6ft).</td><td>Direct line-of-sight to seats. Higher = better throw to back row.</td></tr>
+    <tr><td><strong>Mixer (FOH)</strong></td><td>Same plane as last row of audience seating, off to one side aisle.</td><td>You mix what the audience hears. Never mix from under the speaker throw.</td></tr>
+    <tr><td><strong>Phenyx receiver</strong></td><td>Next to mixer at FOH. Antennas vertical, in clear line-of-sight to stage.</td><td>RF needs sight to bodypacks. Behind a cinder block wall = drops.</td></tr>
+    <tr><td><strong>Combo amp (monitor)</strong></td><td>Upstage center, tilted up at performers, behind playing area.</td><td>Cast hears themselves, audience doesn't.</td></tr>
+    <tr><td><strong>Wired SM58 + boom</strong></td><td>Stage front, downstage edge, mic muted at board.</td><td>Emergency backup if any wireless fails mid-show.</td></tr>
+    <tr><td><strong>Chauvet SlimPars</strong></td><td>Front-of-stage on floor or short stand, 45° to talent. Bar fixture upstage on T-bar.</td><td>Front wash from below = lit faces; bar fixture from behind = depth/color.</td></tr>
+    <tr><td><strong>Power strip</strong></td><td>FOH location, cable taped down to seat-aisle floor.</td><td>Single point for all FOH gear power.</td></tr>
+  </tbody>
+</table>
+
+<!-- ======================== STEP 2 ======================== -->
+<h2><span class="step">2</span>CONNECT CABLES (Cold — Nothing Powered Yet)</h2>
+<div class="warn"><strong>RULE:</strong> Plug everything in with all gear OFF. Then power on in the order at Step 4. This prevents pop transients from blowing speaker drivers.</div>
+
+<h3>2A · Wireless receiver → Mixer</h3>
+<ol>
+  <li>Take 4× <span class="conn">XLR 25ft (M-F)</span>. Label each with masking tape: "RCVR CH1", "RCVR CH2", "RCVR CH3", "RCVR CH4".</li>
+  <li>Phenyx receiver back panel has <strong>4 individual XLR outputs</strong> (one per channel). Plug male end of cable 1 into rcvr Ch 1 XLR out.</li>
+  <li>Run cable to mixer. Plug female end into mixer <strong>Ch 1 XLR/mic input</strong>.</li>
+  <li>Repeat for Ch 2, 3, 4. Each Phenyx channel gets its own mixer channel — never combine.</li>
+</ol>
+
+<h3>2B · Wired SM58 → Mixer</h3>
+<ol>
+  <li>Boom stand at stage front, height ~5ft.</li>
+  <li>Snap SM58 into mic clip on boom.</li>
+  <li>Take 5th <span class="conn">XLR 25ft</span>, plug male end into SM58 base.</li>
+  <li>Run to mixer Ch 5 XLR/mic input.</li>
+</ol>
+
+<h3>2C · Music source → Mixer</h3>
+<ol>
+  <li>Take <span class="conn">stereo 1/8" → 2× 1/4" TS</span> cable.</li>
+  <li>1/8" end into headphone jack of phone/tablet/laptop running playlist.</li>
+  <li>Two 1/4" ends into mixer Ch 6 (left/red) and Ch 7 (right/white) line inputs. Pan Ch 6 hard left, Ch 7 hard right.</li>
+</ol>
+
+<h3>2D · Mixer → Portable PA</h3>
+<ol>
+  <li>Take 6th <span class="conn">XLR 25ft</span>.</li>
+  <li>Mixer <strong>Main Out (Mono)</strong> XLR → portable PA's <strong>Mic/Line input</strong> (XLR or 1/4" combo jack on the back panel).</li>
+  <li>If your PA only has stereo XLR Main Outs, use the Left only — running mono is fine for speech.</li>
+</ol>
+
+<h3>2E · Mixer → Combo Amp (cast monitor)</h3>
+<ol>
+  <li>Take <span class="conn">1/4" TRS instrument cable, 10ft</span>.</li>
+  <li>Mixer <strong>Aux 1 Send</strong> output → combo amp <strong>1/4" line input</strong> (NOT the speaker out, NOT the headphone jack).</li>
+  <li>Combo amp tone knobs: bass at 12 o'clock, mids 12, treble at 11 (cut highs to reduce feedback).</li>
+</ol>
+
+<!-- ======================== STEP 3 ======================== -->
+<h2><span class="step">3</span>POWER & SAFETY (Cable Management Before First Power-On)</h2>
+<ol>
+  <li><strong>Power strip</strong> → wall outlet. Test outlet first with outlet tester (verify proper ground and polarity).</li>
+  <li>Mixer power cable → power strip.</li>
+  <li>Phenyx receiver wall-wart → power strip.</li>
+  <li>Combo amp → power strip.</li>
+  <li>Lighting → <strong>separate circuit if possible</strong> (different wall outlet on a different breaker). Lights on the same circuit as audio can induce 60Hz hum.</li>
+  <li>Portable battery PA: confirm battery charged green, OR plug to AC if unit supports it.</li>
+  <li><strong>Cable ramp over EVERY cable run</strong> that crosses any walking path.</li>
+  <li>Gaff tape any cable transition at stage edge or where it leaves a ramp.</li>
+  <li>Sandbag or weight every speaker stand and lighting stand base.</li>
+</ol>
+<div class="danger"><strong>SCHOOL VENUE RULE:</strong> No exposed cable across any walkway. Period. If a kid can trip, it gets covered or rerouted. Document the final layout with photos.</div>
+
+<!-- ======================== STEP 4 ======================== -->
+<h2><span class="step">4</span>POWER-ON SEQUENCE (memorize this — order matters)</h2>
+<table>
+  <thead><tr><th style="width:60px;">#</th><th style="width:30%;">Power on</th><th>Why this order</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1</strong></td><td>Mixer (master fader DOWN, all channel faders DOWN)</td><td>Mixer comes up clean before downstream gear can hear it.</td></tr>
+    <tr><td><strong>2</strong></td><td>Phenyx wireless receiver</td><td>Source first, ready to feed signal.</td></tr>
+    <tr><td><strong>3</strong></td><td>Bodypacks (one at a time, confirm each on rcvr)</td><td>Watch each channel's RF and AF meter light up.</td></tr>
+    <tr><td><strong>4</strong></td><td>Combo amp (volume knob at 0)</td><td>Monitor amp on, but silent.</td></tr>
+    <tr><td><strong>5</strong></td><td>Portable PA (volume knob at 0)</td><td>Main PA on LAST. Always.</td></tr>
+    <tr><td><strong>6</strong></td><td>Lighting fixtures + DMX foot controller</td><td>Independent circuit, doesn't affect audio.</td></tr>
+  </tbody>
+</table>
+<div class="warn"><strong>Power-OFF is REVERSE order:</strong> PA off first, then combo amp, then bodypacks, then receiver, then mixer last.</div>
+
+<!-- ======================== STEP 5 ======================== -->
+<h2><span class="step">5</span>GAIN STAGE (set levels in this exact order)</h2>
+<ol>
+  <li><strong>Mixer phantom power: OFF.</strong> Confirm. Phenyx receivers output line-level XLR — do not need phantom. Wired SM58 dynamic — does not need phantom. Phantom on these mics does nothing useful and risks popping older bodypack capsules.</li>
+  <li><strong>HPF (low-cut) ON</strong> at 80 Hz on every vocal channel (1–5).</li>
+  <li>All channel faders to 0 / unity. Master fader to unity.</li>
+  <li><strong>Per-channel trim/gain:</strong>
+    <ul>
+      <li>Ask the cast member (or yourself) to talk at performance volume into the headset.</li>
+      <li>Watch the channel's signal LED. Adjust trim until the LED lights green steadily and yellow on the loudest peaks. <strong>Never red.</strong></li>
+      <li>Repeat per channel.</li>
+    </ul>
+  </li>
+  <li>Bring portable PA volume up <strong>slowly</strong> until comfortable for the back row.</li>
+  <li>Bring combo amp (monitor) up <strong>slowly</strong> until cast can hear themselves but it doesn't bleed into the audience.</li>
+</ol>
+<div class="verify"><strong>VERIFY:</strong> Loud talker peaks at -6 dBFS on the channel meter, not at the limit. If you have to crank channel trim wide open to get level, the bodypack mic gain knob (small screwdriver hole on Phenyx pack) needs to come up — not the mixer trim.</div>
+
+<!-- ======================== STEP 6 ======================== -->
+<h2><span class="step">6</span>RING OUT THE ROOM (feedback elimination)</h2>
+<ol>
+  <li>House at show level. All cast mics live, faders at unity.</li>
+  <li>One channel at a time, slowly bring the channel up beyond unity until it just begins to feedback.</li>
+  <li>Identify the freq (sharp ringing tone — usually 2–4 kHz in a gym).</li>
+  <li>Pull that frequency 3–6 dB on the channel EQ (use the mid-sweep on the mixer if available).</li>
+  <li>Bring the channel back to unity. Repeat for each channel.</li>
+</ol>
+
+<!-- ======================== STEP 7 ======================== -->
+<h2><span class="step">7</span>VERIFY (the 5-minute pre-doors check)</h2>
+<table>
+  <thead><tr><th style="width:60px;">Test</th><th>Pass criteria</th><th>If fail</th></tr></thead>
+  <tbody>
+    <tr><td><strong>RF</strong></td><td>Walk stage with each pack hot. RF meter stays solid 4–5 bars on rcvr.</td><td>Reposition rcvr antennas higher. Rescan freq.</td></tr>
+    <tr><td><strong>Audio</strong></td><td>Each cast mic clear at FOH and back row. No hum, no buzz, no crackle.</td><td>Reseat XLR. Swap cable. Mute and isolate per channel.</td></tr>
+    <tr><td><strong>Music</strong></td><td>Phone playlist plays through PA in stereo, no distortion at performance volume.</td><td>Check mixer Ch 6/7 trim, pan settings.</td></tr>
+    <tr><td><strong>Monitor</strong></td><td>Cast standing on stage hears themselves clearly from upstage combo amp.</td><td>Raise Aux 1 send on each cast channel. Raise combo amp volume.</td></tr>
+    <tr><td><strong>SM58</strong></td><td>Wired backup mic at stage front passes signal at Ch 5.</td><td>Cable swap. Cap mic ON.</td></tr>
+    <tr><td><strong>Lighting</strong></td><td>SlimPars wash on. Foot DMX in auto/sound-active mode chasing.</td><td>Check DMX cable, fixture address.</td></tr>
+    <tr><td><strong>Cable safety</strong></td><td>Walk every audience path. Zero exposed cables.</td><td>Add ramp or reroute before doors open.</td></tr>
+  </tbody>
+</table>
+
+<!-- ======================== STEP 8 — Troubleshooting ======================== -->
+<h2><span class="step">8</span>TROUBLESHOOTING (when things go sideways mid-show)</h2>
+<table>
+  <thead><tr><th style="width:25%;">Symptom</th><th>First action (10 seconds)</th><th>Fallback</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Wireless drops mid-line</strong></td><td>Confirm rcvr RF meter — is the pack on? Ask kid to step DS into open sight to receiver.</td><td>Hand off to wired SM58 at stage front. Swap pack at next break.</td></tr>
+    <tr><td><strong>PA hum or buzz</strong></td><td>Reseat XLR at PA input. Lift ground (if PA has ground-lift switch).</td><td>Swap XLR cable. Mute channels one at a time to isolate the source.</td></tr>
+    <tr><td><strong>Bodypack mute won't disengage</strong></td><td>Mute that channel at the board immediately. Swap to spare bodypack.</td><td>Wired SM58 at stage front for next line.</td></tr>
+    <tr><td><strong>Battery PA dies</strong></td><td>Plug PA into wall AC if it has the option.</td><td>Wired SM58 + combo amp as TEMP main (last resort, low SPL).</td></tr>
+    <tr><td><strong>Kid screams into mic</strong></td><td>Channel limiter saves you IF trim was set right. Check meter — if red, peg fader briefly.</td><td>Verify HPF still on. Check for blown speaker driver after show.</td></tr>
+    <tr><td><strong>Lighting frozen</strong></td><td>Power-cycle DMX foot controller.</td><td>Switch fixtures to internal auto mode (bypass DMX).</td></tr>
+    <tr><td><strong>Feedback squeal</strong></td><td>Pull master fader 6 dB. Identify which channel.</td><td>Pull that channel's mid EQ -3 dB. Raise master back.</td></tr>
+  </tbody>
+</table>
+
+<!-- ======================== STEP 9 — Strike ======================== -->
+<h2><span class="step">9</span>STRIKE (Show + 0:30) — REVERSE EVERYTHING</h2>
+<ol>
+  <li>Master fader to -∞. Mute all channels.</li>
+  <li>Power-DOWN order: PA off → combo amp off → bodypacks off → wireless rcvr off → mixer off.</li>
+  <li>Pull bodypacks from cast. Switch OFF. <strong>Pull batteries</strong> (corrosion kills packs in storage).</li>
+  <li>Disconnect cables at gear end first, then run end. Coil <strong>over-under</strong>, velcro, label.</li>
+  <li>Lighting: power off DMX, then fixtures, then strike from stand.</li>
+  <li>Roll cable ramp, fold gaff tape onto a roll-end, pack stands.</li>
+  <li>Inventory check vs Step 0 list. Photo every case packed for next time.</li>
+</ol>
+
+<div class="footer">
+  <span>Hookup SOP v1.0 · Print, laminate, leave in the road case.</span>
+  <span>Tech Lead Sign-off: ______________________</span>
+</div>
+
+</div>
+</body>
+</html>
